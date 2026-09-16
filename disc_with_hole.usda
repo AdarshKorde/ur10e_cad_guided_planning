@@ -1,0 +1,66 @@
+#usda 1.0
+(
+    defaultPrim = "Disc"
+    upAxis = "Z"
+)
+
+def Material "HighFrictionMaterial" (
+    prepend apiSchemas = ["PhysicsMaterialAPI"]
+)
+{
+    float physics:dynamicFriction = 2.0
+    float physics:staticFriction = 2.0
+    float physics:restitution = 0.0
+}
+
+def Xform "Disc" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    float3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate"]
+    
+    # Total mass = 0.1 kg. We distribute it among the 4 sides.
+    float physics:mass = 0.1
+    rel material:binding:physics = </HighFrictionMaterial>
+
+    def Cube "Side1" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double3 xformOp:scale = (0.06, 0.015, 0.025)
+        double3 xformOp:translate = (0, 0.045, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.1, 0.1, 0.8)]
+    }
+
+    def Cube "Side2" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double3 xformOp:scale = (0.06, 0.015, 0.025)
+        double3 xformOp:translate = (0, -0.045, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.1, 0.1, 0.8)]
+    }
+
+    def Cube "Side3" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double3 xformOp:scale = (0.015, 0.03, 0.025)
+        double3 xformOp:translate = (0.045, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.1, 0.1, 0.8)]
+    }
+
+    def Cube "Side4" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double3 xformOp:scale = (0.015, 0.03, 0.025)
+        double3 xformOp:translate = (-0.045, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.1, 0.1, 0.8)]
+    }
+}

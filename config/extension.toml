@@ -1,0 +1,8 @@
+[package]
+version = "0.1.0"
+title = "My Isaac Lab Environment"
+description = "A modular Isaac Lab environment for CAD-guided assembly research"
+author = "Adarsh"
+maintainer = "Adarsh"
+repository = ""
+keywords = ["isaac lab", "robotics", "rl", "assembly"]

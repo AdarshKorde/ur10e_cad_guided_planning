@@ -1,0 +1,54 @@
+# ==== ROS / Build ====
+build/
+install/
+log/
+
+# ==== Python ====
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+*.egg
+dist/
+.venv/
+
+# ==== C++ ====
+*.o
+*.so
+CMakeCache.txt
+
+# ==== Editor / IDE ====
+.vscode/
+.idea/
+*.swp
+*~
+
+# ==== Secrets ====
+.env
+*.key
+*.pem
+
+# ==== Large files (go on NAS, not git) ====
+*.bag
+*.mcap
+*.pt
+*.onnx
+*.hdf5
+data/
+
+# ==== Isaac Sim / Project specific ====
+IsaacLab/
+.cache/
+logs/
+*.log
+gearboxAssembly/
+universal_manipulation_interface/
+RDT2/
+code_agent_rules.md
+implementation_plan.md
+cad_guided_setup_instructions.txt
+
+# ==== Model weights and Training logs and dataset====
+models/
+runs/
+IsaacLab/datasets/
